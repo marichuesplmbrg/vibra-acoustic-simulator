@@ -1,0 +1,284 @@
+/* 🔧 General Reset */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* 🌈 Animated Gradient Background */
+.app-container {
+  background: linear-gradient(270deg, #f58529, #dd2a7b, #8134af, #515bd4);
+  background-size: 800% 800%;
+  animation: moveGradient 15s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+}
+
+@keyframes moveGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🌐 Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 110px;
+  padding: 0 3.5rem;
+  background: rgba(31, 31, 31, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.app-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* ✨ Navbar Links */
+.navbar-links a {
+  margin-left: 3.5rem;
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+  font-size: 1.5rem;
+  font-weight: 600;
+  position: relative;
+}
+
+.navbar-links a:hover {
+  color: #f472b6;
+}
+
+/* 🪄 Tooltip */
+.navbar-links a .tooltip {
+  visibility: hidden;
+  opacity: 0;
+  width: 220px;
+  background-color: rgba(31, 31, 31, 0.9);
+  color: #fff;
+  text-align: left;
+  border-radius: 8px;
+  padding: 10px;
+  position: absolute;
+  top: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  transition: opacity 0.3s ease;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  border: 1px solid #f9a8d4;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.navbar-links a:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* 🧱 Main Layout */
+.main-content {
+  display: flex;
+  flex: 1;
+}
+
+/* 🧊 Sidebar */
+.sidebar {
+  width: 50%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* 🪶 Card */
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+/* 🌸 Buttons */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.button-group button {
+  background: #671442;
+  color: #fff6fd;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.3s;
+}
+
+.button-group button:hover {
+  background: #f298c8;
+}
+
+/* 🎧 RT60 Highlight */
+.highlight {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f9a8d4;
+}
+
+/* 💡 Recommendations */
+.recommend-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.recommend-grid div {
+  background: rgba(31, 31, 31, 0.8);
+  padding: 0.5rem;
+  border-radius: 8px;
+  text-align: center;
+  cursor: grab;
+}
+
+/* 🧾 Scrollable Table */
+.table-container {
+  max-height: 250px;
+  overflow-y: auto;
+  border: 1px solid #f9cce7;
+  border-radius: 10px;
+  margin-top: 0.5rem;
+}
+
+/* Fixed Header */
+.table-container thead {
+  position: sticky;
+  top: 0;
+  background-color: rgba(31, 31, 31, 0.95);
+  backdrop-filter: blur(6px);
+  z-index: 5;
+  border-bottom: 2px solid #f9a8d4;
+}
+
+.table-container th {
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  padding: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: center;
+  padding: 6px;
+  border-bottom: 1px solid #f1b5dc;
+  color: #fff;
+}
+
+tbody tr:hover {
+  background: rgba(255, 182, 193, 0.15);
+  transition: 0.3s;
+}
+
+/* 🔍 Controls */
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.controls input {
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  width: 1075px;
+}
+
+.controls button {
+  background-color: #f7a8d0;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.controls button:hover {
+  background-color: #f06292;
+}
+
+.controls select {
+  background-color: #f9cce7;
+  color: #333;
+  border: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.controls select:hover {
+  background-color: #f7a8d0;
+}
+
+/* 🪟 Display Area (for visualization placeholder) */
+.display-area {
+  width: 50%;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🧩 3D Visualization Placeholder Box */
+.placeholder-box {
+  width: 100%;
+  height: 100%;
+  background: rgba(31, 31, 31, 0.85);
+  border-radius: 16px;
+  color: #bbb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
